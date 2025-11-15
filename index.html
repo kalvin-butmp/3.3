@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="fr">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accueil & Recherche Avancée</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+  <style>
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        min-height: 100%;
+        overflow-x: hidden;
+        position: relative;
+    }
+
+    /* SECTION 1 : PAGE BLANCHE (Accueil) */
+    .section-white {
+        background-color: #ffffff;
+        color: #000000;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .section-white h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+
+    .section-white p {
+        font-size: 1.2rem;
+        max-width: 600px;
+        margin-bottom: 2rem;
+    }
+
+    .scroll-button {
+        background: linear-gradient(45deg, #667eea, #764ba2);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 1rem 2rem;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .scroll-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    /* SECTION 2 : PAGE NOIRE (Recherche Avancée) */
+    .section-black {
+        background-color: #000000;
+        color: #ffffff;
+        position: relative;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    .geometric-background {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        overflow: hidden;
+    }
+
+    .geometric-shape {
+        position: absolute;
+        opacity: 0.1;
+        animation: float 15s infinite linear;
+    }
+
+    .rectangle {
+        background: linear-gradient(45deg, #667eea, #764ba2);
+        border-radius: 5px;
+    }
+
+    .triangle {
+        width: 0;
+        height: 0;
+        background: transparent;
+    }
+
+    .triangle-1 {
+        border-left: 25px solid transparent;
+        border-right: 25px solid transparent;
+        border-bottom: 50px solid #667eea;
+    }
+
+    .triangle-2 {
+        border-left: 30px solid transparent;
+        border-right: 30px solid transparent;
+        border-bottom: 60px solid #764ba2;
+    }
+
+    .triangle-3 {
+        border-left: 20px solid transparent;
+        border-right: 20px solid transparent;
+        border-bottom: 40px solid #f093fb;
+    }
+
+    @keyframes float {
+        0% {
+            transform: translateY(100vh) rotate(0deg);
+        }
+        100% {
+            transform: translateY(-100px) rotate(360deg);
+        }
+    }
+
+    .shape-1 { left: 10%; animation-delay: 0s; animation-duration: 20s; }
+    .shape-2 { left: 20%; animation-delay: 2s; animation-duration: 18s; }
+    .shape-3 { left: 30%; animation-delay: 4s; animation-duration: 22s; }
+    .shape-4 { left: 40%; animation-delay: 1s; animation-duration: 19s; }
+    .shape-5 { left: 50%; animation-delay: 3s; animation-duration: 21s; }
+    .shape-6 { left: 60%; animation-delay: 5s; animation-duration: 17s; }
+    .shape-7 { left: 70%; animation-delay: 2.5s; animation-duration: 23s; }
+    .shape-8 { left: 80%; animation-delay: 4.5s; animation-duration: 16s; }
+    .shape-9 { left: 90%; animation-delay: 1.5s; animation-duration: 24s; }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+
+    .main-title {
+        text-align: center;
+        font-size: 3.5rem;
+        font-weight: bold;
+        margin-bottom: 3rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    .content-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        margin-top: 2rem;
+    }
+
+    .profile-card {
+        background: linear-gradient(135deg, rgba(26, 26, 26, 0.7), rgba(45, 45, 45, 0.7));
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 2.5rem;
+        box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .profile-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .profile-avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: linear-gradient(45deg, #667eea, #764ba2);
+        margin: 0 auto 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        font-weight: bold;
+    }
+
+    .profile-name {
+        font-size: 1.8rem;
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+    }
+
+    .profile-profession {
+        color: #888;
+        font-size: 1.1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .profile-details {
+        display: grid;
+        gap: 1rem;
+    }
+
+    .detail-item {
+        display: flex;
+        align-items: center;
+        padding: 0.8rem;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 10px;
+        border-left: 3px solid #667eea;
+    }
+
+    .detail-icon {
+        margin-right: 1rem;
+        font-size: 1.2rem;
+    }
+
+    .search-card {
+        background: linear-gradient(135deg, rgba(45, 45, 45, 0.7), rgba(26, 26, 26, 0.7));
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 2.5rem;
+        box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .search-title {
+        font-size: 1.8rem;
+        font-weight: bold;
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+
+    .filter-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .filter-label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: #ccc;
+    }
+
+    .filter-input, .filter-select {
+        width: 100%;
+        padding: 0.8rem;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid #444;
+        border-radius: 8px;
+        color: #fff;
+        font-size: 1rem;
+    }
+
+    .filter-input:focus, .filter-select:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2);
+    }
+
+    .filter-select option {
+        background: #2d2d2d;
+        color: #fff;
+    }
+
+    .search-button {
+        width: 100%;
+        padding: 1rem;
+        background: linear-gradient(45deg, #667eea, #764ba2);
+        border: none;
+        border-radius: 10px;
+        color: white;
+        font-size: 1.1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+        margin-top: 1rem;
+    }
+
+    .search-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+
+    .tag {
+        background: rgba(102, 126, 234, 0.2);
+        color: #667eea;
+        padding: 0.3rem 0.8rem;
+        border-radius: 15px;
+        font-size: 0.9rem;
+        border: 1px solid #667eea;
+    }
+
+    .section-description {
+        margin-top: 1.5rem;
+        padding: 1.5rem;
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+        border-radius: 15px;
+        font-style: italic;
+        color: #ffffff;
+        text-align: center;
+        font-size: 1.1rem;
+        font-weight: 600;
+        line-height: 1.5;
+        border: 2px solid #667eea;
+        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        animation: pulse 3s ease-in-out infinite;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    @keyframes pulse {
+        0%, 100% {
+            transform: scale(1);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+        50% {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .content-grid {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .main-title {
+            font-size: 2.5rem;
+        }
+
+        .container {
+            padding: 1rem;
+        }
+    }
+  </style>
+ </head>
+ <body>
+  <!-- SECTION BLANCHE -->
+  <section class="section-white">
+    <h1>Bienvenue sur notre plateforme</h1>
+    <p>Découvrez des profils professionnels et effectuez une recherche avancée pour trouver le talent idéal.</p>
+    <button class="scroll-button" onclick="document.getElementById('section-black').scrollIntoView({behavior: 'smooth'})">
+      ↓ Commencer la recherche
+    </button>
+  </section>
+
+  <!-- SECTION NOIRE (ton code complet) -->
+  <section class="section-black" id="section-black">
+    <div class="geometric-background">
+      <div class="geometric-shape rectangle shape-1" style="width: 60px; height: 60px;"></div>
+      <div class="geometric-shape triangle triangle-1 shape-2"></div>
+      <div class="geometric-shape rectangle shape-3" style="width: 40px; height: 80px;"></div>
+      <div class="geometric-shape triangle triangle-2 shape-4"></div>
+      <div class="geometric-shape rectangle shape-5" style="width: 50px; height: 50px;"></div>
+      <div class="geometric-shape triangle triangle-3 shape-6"></div>
+      <div class="geometric-shape rectangle shape-7" style="width: 70px; height: 45px;"></div>
+      <div class="geometric-shape triangle triangle-1 shape-8"></div>
+      <div class="geometric-shape rectangle shape-9" style="width: 35px; height: 70px;"></div>
+    </div>
+
+    <main class="container">
+      <h1 class="main-title" id="mainTitle">Recherche Avancée</h1>
+      <div class="content-grid">
+        <div class="profile-card">
+          <div class="profile-header">
+            <div class="profile-avatar">MD</div>
+            <div class="profile-name" id="profileName">Marie Dubois</div>
+            <div class="profile-profession" id="profileProfession">Développeuse Web</div>
+          </div>
+          <div class="profile-details">
+            <div class="detail-item"><span class="detail-icon">📧</span> <span id="profileEmail">marie.dubois@email.com</span></div>
+            <div class="detail-item"><span class="detail-icon">📱</span> <span>+33 6 12 34 56 78</span></div>
+            <div class="detail-item"><span class="detail-icon">📍</span> <span>Paris, France</span></div>
+            <div class="detail-item"><span class="detail-icon">💼</span> <span>5 ans d'expérience</span></div>
+            <div class="detail-item"><span class="detail-icon">🎓</span> <span>Master Informatique</span></div>
+          </div>
+          <div class="tags">
+            <span class="tag">JavaScript</span>
+            <span class="tag">React</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">CSS</span>
+          </div>
+          <div class="section-description">
+            Une recherche précise et structurée, permettant de trouver rapidement ce que vous cherchez sans ambiguïté.
+          </div>
+        </div>
+
+        <div class="search-card">
+          <h2 class="search-title" id="searchTitle">Rechercher des profils</h2>
+          <form id="searchForm">
+            <div class="filter-group">
+              <label class="filter-label" for="profession">Profession</label>
+              <select class="filter-select" id="profession">
+                <option value="">Toutes les professions</option>
+                <option value="developpeur">Développeur</option>
+                <option value="designer">Designer</option>
+                <option value="marketing">Marketing</option>
+                <option value="commercial">Commercial</option>
+                <option value="rh">Ressources Humaines</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label class="filter-label" for="location">Lieu</label>
+              <select class="filter-select" id="location">
+                <option value="">Tous les lieux</option>
+                <option value="paris">Paris</option>
+                <option value="lyon">Lyon</option>
+                <option value="marseille">Marseille</option>
+                <option value="toulouse">Toulouse</option>
+                <option value="remote">Télétravail</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label class="filter-label" for="experience">Expérience</label>
+              <select class="filter-select" id="experience">
+                <option value="">Toute expérience</option>
+                <option value="junior">Junior (0-2 ans)</option>
+                <option value="intermediate">Intermédiaire (3-5 ans)</option>
+                <option value="senior">Senior (5+ ans)</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label class="filter-label" for="skills">Compétences</label>
+              <input type="text" class="filter-input" id="skills" placeholder="JavaScript, React, Python...">
+            </div>
+            <button type="submit" class="search-button">🔍 Lancer la recherche</button>
+          </form>
+          <div class="section-description">
+            Une recherche précise et structurée, permettant de trouver rapidement ce que vous cherchez sans ambiguïté.
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <script>
+    const defaultConfig = {
+        main_title: "Recherche Avancée",
+        profile_name: "Marie Dubois",
+        profile_profession: "Développeuse Web",
+        profile_email: "marie.dubois@email.com",
+        search_title: "Rechercher des profils"
+    };
+
+    async function onConfigChange(config) {
+        document.getElementById('mainTitle').textContent = config.main_title || defaultConfig.main_title;
+        document.getElementById('profileName').text
